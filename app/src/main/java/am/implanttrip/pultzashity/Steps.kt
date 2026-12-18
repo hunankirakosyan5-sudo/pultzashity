@@ -1,6 +1,5 @@
 package am.implanttrip.pultzashity
 
-import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -20,8 +19,6 @@ data class Step(
 private fun gms(cls: String) = Intent().setComponent(ComponentName("com.google.android.gms", cls))
 
 val ALL_STEPS: List<Step> = listOf(
-    Step("lock", R.string.step_lock_t, R.string.step_lock_h, true,
-        listOf(Intent(Settings.ACTION_SECURITY_SETTINGS))),
     Step("lockntf", R.string.step_lockntf_t, R.string.step_lockntf_h, true,
         listOf(Intent("android.settings.NOTIFICATION_SETTINGS"))),
     Step("loc", R.string.step_loc_t, R.string.step_loc_h, true,
@@ -94,8 +91,6 @@ private fun sInt(ctx: Context, key: String): Int? =
 /** true = в порядке, false = нужно изменить, null = автоматически проверить нельзя. */
 fun autoState(ctx: Context, id: String): Boolean? = try {
     when (id) {
-        "lock" ->
-            (ctx.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isDeviceSecure
         "dev" -> {
             val adb = gInt(ctx, Settings.Global.ADB_ENABLED) ?: 0
             val dev = gInt(ctx, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED) ?: 0
