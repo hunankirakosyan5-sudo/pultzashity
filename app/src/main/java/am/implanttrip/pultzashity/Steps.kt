@@ -1,0 +1,85 @@
+package am.implanttrip.pultzashity
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import android.widget.Toast
+import androidx.annotation.StringRes
+
+data class Step(
+    val id: String,
+    @StringRes val title: Int,
+    @StringRes val hint: Int,
+    val inDoctor: Boolean,
+    val intents: List<Intent>
+)
+
+private fun gms(cls: String) = Intent().setComponent(ComponentName("com.google.android.gms", cls))
+
+val ALL_STEPS: List<Step> = listOf(
+    Step("lock", R.string.step_lock_t, R.string.step_lock_h, true,
+        listOf(Intent(Settings.ACTION_SECURITY_SETTINGS))),
+    Step("lockntf", R.string.step_lockntf_t, R.string.step_lockntf_h, true,
+        listOf(Intent("android.settings.NOTIFICATION_SETTINGS"))),
+    Step("loc", R.string.step_loc_t, R.string.step_loc_h, true,
+        listOf(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))),
+    Step("scan", R.string.step_scan_t, R.string.step_scan_h, false,
+        listOf(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))),
+    Step("ads", R.string.step_ads_t, R.string.step_ads_h, false,
+        listOf(
+            Intent("com.google.android.gms.settings.ADS_PRIVACY"),
+            Intent(Settings.ACTION_PRIVACY_SETTINGS)
+        )),
+    Step("unk", R.string.step_unk_t, R.string.step_unk_h, true,
+        listOf(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES))),
+    Step("upd", R.string.step_upd_t, R.string.step_upd_h, true,
+        listOf(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.android.vending")))),
+    Step("bak", R.string.step_bak_t, R.string.step_bak_h, true,
+        listOf(
+            gms("com.google.android.gms.backup.component.BackupOrRestoreSettingsActivity"),
+            Intent(Settings.ACTION_PRIVACY_SETTINGS)
+        )),
+    Step("find", R.string.step_find_t, R.string.step_find_h, true,
+        listOf(
+            gms("com.google.android.gms.mdm.settings.FindMyDeviceSettingsActivity"),
+            Intent(Settings.ACTION_SECURITY_SETTINGS)
+        )),
+    Step("dev", R.string.step_dev_t, R.string.step_dev_h, false,
+        listOf(
+            Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
+            Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)
+        ))
+)
+
+fun stepsFor(profile: String): List<Step> =
+    if (profile == "max") ALL_STEPS else ALL_STEPS.filter { it.inDoctor }
+
+/** Пробует открыть экраны по очереди; если ни один не открылся — общие настройки. */
+fun openStep(ctx: Context, step: Step) {
+    for (i in step.intents) {
+        try {
+            ctx.startActivity(Intent(i))
+            return
+        } catch (e: Exception) {
+            // пробуем следующий вариант
+        }
+    }
+    try {
+        ctx.startActivity(Intent(Settings.ACTION_SETTINGS))
+        Toast.makeText(ctx, R.string.helper_fallback, Toast.LENGTH_LONG).show()
+    } catch (e: Exception) {
+        // нечего делать
+    }
+}
+
+fun openAppSettings(ctx: Context, pkg: String) {
+    try {
+        ctx.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))
+        )
+    } catch (e: Exception) {
+        // нечего делать
+    }
+}
