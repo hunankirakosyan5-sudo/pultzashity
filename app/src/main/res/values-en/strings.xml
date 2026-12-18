@@ -62,4 +62,31 @@
     <string name="step_bak_h">Check whether backup is on and which account it goes to. A backup is also a place where your data is stored.</string>
     <string name="step_find_t">Find My Device</string>
     <string name="step_find_h">Turn it on so that if you lose the phone you can lock it or erase its data.</string>
+
+    <string name="tab_vault">Vault</string>
+    <string name="status_ok">Checked automatically: OK</string>
+    <string name="status_bad">Checked automatically: needs changing</string>
+    <string name="status_manual">Check manually and tick the box</string>
+    <string name="home_auto_note">The phone checks some steps itself; mark the rest by hand.</string>
+    <string name="audit_special_title">Special access</string>
+    <string name="audit_special_desc">Apps with accessibility features, notification reading or device admin rights. Useful apps (password managers, smart watches) need these too, and so do spyware apps. If you do not recognize an app, open its settings.</string>
+    <string name="audit_special_none">No apps with special access found</string>
+    <string name="special_acc">accessibility</string>
+    <string name="special_ntf">notification access</string>
+    <string name="special_admin">device admin</string>
+    <string name="audit_perm_title">Camera, microphone and location access</string>
+    <string name="vault_title">Private vault</string>
+    <string name="vault_desc">Notes are stored only on this phone, encrypted, and open with a password. Screenshots are turned off in this app on purpose.</string>
+    <string name="vault_password">Password</string>
+    <string name="vault_warn">At least 6 characters. It cannot be recovered: if you forget it, the notes cannot be opened.</string>
+    <string name="vault_short">Password is too short</string>
+    <string name="vault_wrong">Wrong password</string>
+    <string name="vault_unlock">Unlock</string>
+    <string name="vault_create">Create vault</string>
+    <string name="vault_lock">Lock</string>
+    <string name="vault_notes_count">Notes: %1$d</string>
+    <string name="vault_note_title">Title</string>
+    <string name="vault_note_text">Text</string>
+    <string name="vault_add">Add</string>
+    <string name="vault_delete">Delete</string>
 </resources>
