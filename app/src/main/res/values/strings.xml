@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Пульт защиты</string>
+
+    <string name="tab_home">Главная</string>
+    <string name="tab_audit">Аудит</string>
+    <string name="tab_helper">Помощник</string>
+    <string name="tab_profiles">Профили</string>
+    <string name="tab_about">О защите</string>
+
+    <string name="home_title">Шаги защиты</string>
+    <string name="home_profile">Профиль: %1$s</string>
+    <string name="home_progress">Сделано: %1$d из %2$d</string>
+    <string name="home_all_done">Все шаги выполнены. Проверяйте настройки время от времени.</string>
+
+    <string name="audit_title">Аудит программ</string>
+    <string name="audit_desc">Программы, которые запрашивают доступ к камере, микрофону или геолокации. Нажмите на программу, чтобы открыть её настройки.</string>
+    <string name="audit_only_user">Только установленные мной</string>
+    <string name="audit_loading">Загрузка…</string>
+    <string name="audit_none">Ничего не найдено</string>
+    <string name="audit_granted">Разрешено: %1$s</string>
+    <string name="audit_requested">Запрашивает: %1$s</string>
+    <string name="perm_camera">камера</string>
+    <string name="perm_mic">микрофон</string>
+    <string name="perm_location">геолокация</string>
+
+    <string name="helper_title">Пошаговый помощник</string>
+    <string name="helper_desc">Кнопка открывает нужный экран настроек Android. Переключатели вы нажимаете сами — приложение ничего не меняет за вас.</string>
+    <string name="helper_open">Открыть настройки</string>
+    <string name="helper_done">Сделано</string>
+    <string name="helper_fallback">Точный экран не открылся на этом телефоне. Открыты общие настройки — найдите нужный пункт вручную.</string>
+
+    <string name="profiles_title">Профили</string>
+    <string name="profile_doctor">Врач</string>
+    <string name="profile_doctor_desc">Рекомендуемый набор шагов для врача, юриста и других людей, которые работают с чужими данными.</string>
+    <string name="profile_max">Максимум</string>
+    <string name="profile_max_desc">Все шаги, включая дополнительные проверки.</string>
+    <string name="profile_choose">Выбрать</string>
+    <string name="profile_selected">Выбран</string>
+    <string name="profile_steps">Шагов: %1$d</string>
+
+    <string name="about_title">О защите</string>
+    <string name="about_text">Приложение помогает настроить телефон приватнее. Оно работает полностью без интернета: у него нет разрешения на выход в сеть, нет рекламы и аналитики, все отметки хранятся только на вашем телефоне.\n\nЧестно о пределах защиты:\n• Полностью скрыть телефон от слежения нельзя.\n• Оператор связи видит расположение телефона, пока он подключён к сети.\n• Обычные звонки и SMS не шифруются.\n• Для переписки и звонков используйте Signal или подобные приложения со сквозным шифрованием.\n• Приложение ничего не меняет в телефоне само: оно только открывает нужные экраны настроек, а переключатели вы нажимаете сами.</string>
+
+    <string name="step_loc_t">Геолокация</string>
+    <string name="step_loc_h">Выключайте, когда не нужна. В разделе геолокации проверьте, каким программам разрешён доступ.</string>
+    <string name="step_scan_t">Поиск Wi-Fi и Bluetooth</string>
+    <string name="step_scan_h">В настройках геолокации выключите поиск сетей Wi-Fi и устройств Bluetooth: они определяют местоположение, даже когда Wi-Fi и Bluetooth выключены.</string>
+    <string name="step_ads_t">Рекламный идентификатор</string>
+    <string name="step_ads_h">Откройте «Реклама» и удалите рекламный идентификатор или отключите персонализацию рекламы.</string>
+    <string name="step_lockntf_t">Уведомления на экране блокировки</string>
+    <string name="step_lockntf_h">Выберите «Не показывать» или «Скрывать личное содержимое», чтобы сообщения не читались на заблокированном телефоне.</string>
+    <string name="step_lock_t">Блокировка экрана</string>
+    <string name="step_lock_h">Задайте PIN из 6 и более цифр или пароль. Не используйте «Провести пальцем» и простой графический ключ.</string>
+    <string name="step_upd_t">Автообновление программ</string>
+    <string name="step_upd_h">Откроется магазин приложений: профиль → Настройки → Настройки сети → Автообновление. Обновления закрывают известные уязвимости.</string>
+    <string name="step_unk_t">Установка из неизвестных источников</string>
+    <string name="step_unk_h">Разрешение должно быть только у тех программ, которым вы сами доверяете. Лишние отключите.</string>
+    <string name="step_dev_t">Отладка по USB и режим разработчика</string>
+    <string name="step_dev_h">Если режим разработчика включён, выключите «Отладка по USB» и сам режим.</string>
+    <string name="step_bak_t">Резервное копирование</string>
+    <string name="step_bak_h">Проверьте, включена ли копия и в какой аккаунт она отправляется. Резервная копия — тоже место, где хранятся ваши данные.</string>
+    <string name="step_find_t">«Найти устройство»</string>
+    <string name="step_find_h">Включите, чтобы при потере телефона можно было заблокировать его или стереть данные.</string>
+</resources>
