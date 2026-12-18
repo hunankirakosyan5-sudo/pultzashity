@@ -62,4 +62,31 @@
     <string name="step_bak_h">Проверьте, включена ли копия и в какой аккаунт она отправляется. Резервная копия — тоже место, где хранятся ваши данные.</string>
     <string name="step_find_t">«Найти устройство»</string>
     <string name="step_find_h">Включите, чтобы при потере телефона можно было заблокировать его или стереть данные.</string>
+
+    <string name="tab_vault">Сейф</string>
+    <string name="status_ok">Проверено автоматически: в порядке</string>
+    <string name="status_bad">Проверено автоматически: нужно изменить</string>
+    <string name="status_manual">Проверьте вручную и отметьте галочкой</string>
+    <string name="home_auto_note">Часть шагов телефон проверяет сам, остальные отмечайте вручную.</string>
+    <string name="audit_special_title">Особые права</string>
+    <string name="audit_special_desc">Программы со специальными возможностями, чтением уведомлений или правами администратора. Такие права нужны и полезным программам (менеджер паролей, умные часы), и программам слежки. Если программу не узнаёте, откройте её настройки.</string>
+    <string name="audit_special_none">Программ с особыми правами не найдено</string>
+    <string name="special_acc">специальные возможности</string>
+    <string name="special_ntf">чтение уведомлений</string>
+    <string name="special_admin">администратор устройства</string>
+    <string name="audit_perm_title">Доступ к камере, микрофону, геолокации</string>
+    <string name="vault_title">Закрытый сейф</string>
+    <string name="vault_desc">Заметки хранятся только на телефоне в зашифрованном виде и открываются паролем. В приложении отключены скриншоты — так задумано.</string>
+    <string name="vault_password">Пароль</string>
+    <string name="vault_warn">Пароль не короче 6 символов. Восстановить его нельзя: если забудете, заметки не открыть.</string>
+    <string name="vault_short">Пароль слишком короткий</string>
+    <string name="vault_wrong">Неверный пароль</string>
+    <string name="vault_unlock">Открыть</string>
+    <string name="vault_create">Создать сейф</string>
+    <string name="vault_lock">Закрыть</string>
+    <string name="vault_notes_count">Заметок: %1$d</string>
+    <string name="vault_note_title">Заголовок</string>
+    <string name="vault_note_text">Текст</string>
+    <string name="vault_add">Добавить</string>
+    <string name="vault_delete">Удалить</string>
 </resources>
