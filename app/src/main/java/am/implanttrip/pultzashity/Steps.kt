@@ -1,5 +1,6 @@
 package am.implanttrip.pultzashity
 
+import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -82,4 +83,36 @@ fun openAppSettings(ctx: Context, pkg: String) {
     } catch (e: Exception) {
         // нечего делать
     }
+}
+
+private fun gInt(ctx: Context, key: String): Int? =
+    try { Settings.Global.getInt(ctx.contentResolver, key) } catch (e: Exception) { null }
+
+private fun sInt(ctx: Context, key: String): Int? =
+    try { Settings.Secure.getInt(ctx.contentResolver, key) } catch (e: Exception) { null }
+
+/** true = в порядке, false = нужно изменить, null = автоматически проверить нельзя. */
+fun autoState(ctx: Context, id: String): Boolean? = try {
+    when (id) {
+        "lock" ->
+            (ctx.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isDeviceSecure
+        "dev" -> {
+            val adb = gInt(ctx, Settings.Global.ADB_ENABLED) ?: 0
+            val dev = gInt(ctx, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED) ?: 0
+            adb == 0 && dev == 0
+        }
+        "scan" -> {
+            val w = gInt(ctx, "wifi_scan_always_enabled")
+            val b = gInt(ctx, "ble_scan_always_enabled")
+            if (w == null && b == null) null else (w ?: 0) == 0 && (b ?: 0) == 0
+        }
+        "lockntf" -> {
+            val a = sInt(ctx, "lock_screen_show_notifications")
+            val p = sInt(ctx, "lock_screen_allow_private_notifications")
+            if (a == null && p == null) null else (a == 0 || p == 0)
+        }
+        else -> null
+    }
+} catch (e: Exception) {
+    null
 }
