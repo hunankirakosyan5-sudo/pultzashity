@@ -62,4 +62,31 @@
     <string name="step_bak_h">Ստուգեք՝ պատճենը միացված է արդյոք և որ հաշվին է ուղարկվում։ Պահուստային պատճենը նույնպես ձեր տվյալների պահպանման վայր է։</string>
     <string name="step_find_t">«Գտնել սարքը»</string>
     <string name="step_find_h">Միացրեք, որպեսզի հեռախոսը կորցնելու դեպքում հնարավոր լինի այն կողպել կամ ջնջել տվյալները։</string>
+
+    <string name="tab_vault">Պահոց</string>
+    <string name="status_ok">Ավտոմատ ստուգված է՝ կարգին է</string>
+    <string name="status_bad">Ավտոմատ ստուգված է՝ պետք է փոխել</string>
+    <string name="status_manual">Ստուգեք ինքներդ և նշեք</string>
+    <string name="home_auto_note">Որոշ քայլեր հեռախոսը ստուգում է ինքը, մնացածը նշեք ձեռքով։</string>
+    <string name="audit_special_title">Հատուկ իրավունքներ</string>
+    <string name="audit_special_desc">Ծրագրեր՝ հատուկ հնարավորություններով, ծանուցումների ընթերցմամբ կամ ադմինիստրատորի իրավունքներով։ Դրանք պետք են և օգտակար ծրագրերին (գաղտնաբառերի կառավարիչ, խելացի ժամացույց), և հետևող ծրագրերին։ Եթե ծրագիրը չեք ճանաչում, բացեք նրա կարգավորումները։</string>
+    <string name="audit_special_none">Հատուկ իրավունքներով ծրագրեր չեն գտնվել</string>
+    <string name="special_acc">հատուկ հնարավորություններ</string>
+    <string name="special_ntf">ծանուցումների ընթերցում</string>
+    <string name="special_admin">սարքի ադմինիստրատոր</string>
+    <string name="audit_perm_title">Մուտք տեսախցիկին, խոսափողին, տեղորոշմանը</string>
+    <string name="vault_title">Փակ պահոց</string>
+    <string name="vault_desc">Գրառումները պահվում են միայն հեռախոսում՝ գաղտնագրված, և բացվում են գաղտնաբառով։ Ծրագրում էկրանի նկարները միտումնավոր անջատված են։</string>
+    <string name="vault_password">Գաղտնաբառ</string>
+    <string name="vault_warn">Առնվազն 6 նիշ։ Այն վերականգնել հնարավոր չէ․ եթե մոռանաք, գրառումները չեն բացվի։</string>
+    <string name="vault_short">Գաղտնաբառը շատ կարճ է</string>
+    <string name="vault_wrong">Սխալ գաղտնաբառ</string>
+    <string name="vault_unlock">Բացել</string>
+    <string name="vault_create">Ստեղծել պահոց</string>
+    <string name="vault_lock">Փակել</string>
+    <string name="vault_notes_count">Գրառումներ՝ %1$d</string>
+    <string name="vault_note_title">Վերնագիր</string>
+    <string name="vault_note_text">Տեքստ</string>
+    <string name="vault_add">Ավելացնել</string>
+    <string name="vault_delete">Ջնջել</string>
 </resources>
