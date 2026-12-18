@@ -61,7 +61,7 @@
     <string name="step_bak_t">Backup</string>
     <string name="step_bak_h">Check whether backup is on and which account it goes to. A backup is also a place where your data is stored.</string>
     <string name="step_find_t">Find My Device</string>
-    <string name="step_find_h">Turn it on so that if you lose the phone you can lock it or erase its data.</string>
+    <string name="step_find_h">Turn on Find Hub and choose to be found by all devices (online and offline). Then a lost phone shows on a map from another phone or at android.com/find with your Google account, even if its internet is off. You need a Google account on the phone and Location turned on.</string>
 
     <string name="tab_vault">Vault</string>
     <string name="status_ok">Checked automatically: OK</string>
