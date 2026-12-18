@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Պաշտպանության վահանակ</string>
+
+    <string name="tab_home">Գլխավոր</string>
+    <string name="tab_audit">Աուդիտ</string>
+    <string name="tab_helper">Օգնական</string>
+    <string name="tab_profiles">Պրոֆիլներ</string>
+    <string name="tab_about">Մասին</string>
+
+    <string name="home_title">Պաշտպանության քայլեր</string>
+    <string name="home_profile">Պրոֆիլ՝ %1$s</string>
+    <string name="home_progress">Կատարված է՝ %1$d / %2$d</string>
+    <string name="home_all_done">Բոլոր քայլերը կատարված են։ Ժամանակ առ ժամանակ ստուգեք կարգավորումները։</string>
+
+    <string name="audit_title">Ծրագրերի աուդիտ</string>
+    <string name="audit_desc">Ծրագրեր, որոնք մուտք են պահանջում տեսախցիկին, խոսափողին կամ տեղորոշմանը։ Սեղմեք ծրագրի վրա՝ նրա կարգավորումները բացելու համար։</string>
+    <string name="audit_only_user">Միայն իմ տեղադրածները</string>
+    <string name="audit_loading">Բեռնվում է…</string>
+    <string name="audit_none">Ոչինչ չի գտնվել</string>
+    <string name="audit_granted">Թույլատրված է՝ %1$s</string>
+    <string name="audit_requested">Պահանջում է՝ %1$s</string>
+    <string name="perm_camera">տեսախցիկ</string>
+    <string name="perm_mic">խոսափող</string>
+    <string name="perm_location">տեղորոշում</string>
+
+    <string name="helper_title">Քայլ առ քայլ օգնական</string>
+    <string name="helper_desc">Կոճակը բացում է Android-ի անհրաժեշտ կարգավորումների էկրանը։ Անջատիչները սեղմում եք դուք․ ծրագիրը ոչինչ չի փոխում ձեր փոխարեն։</string>
+    <string name="helper_open">Բացել կարգավորումները</string>
+    <string name="helper_done">Կատարված է</string>
+    <string name="helper_fallback">Ճշգրիտ էկրանը այս հեռախոսում չբացվեց։ Բացվեցին ընդհանուր կարգավորումները․ անհրաժեշտ կետը գտեք ինքներդ։</string>
+
+    <string name="profiles_title">Պրոֆիլներ</string>
+    <string name="profile_doctor">Բժիշկ</string>
+    <string name="profile_doctor_desc">Քայլերի առաջարկվող հավաքածու բժիշկների, փաստաբանների և այլ մարդկանց համար, ովքեր աշխատում են օտար տվյալների հետ։</string>
+    <string name="profile_max">Առավելագույն</string>
+    <string name="profile_max_desc">Բոլոր քայլերը՝ հավելյալ ստուգումներով։</string>
+    <string name="profile_choose">Ընտրել</string>
+    <string name="profile_selected">Ընտրված է</string>
+    <string name="profile_steps">Քայլեր՝ %1$d</string>
+
+    <string name="about_title">Պաշտպանության մասին</string>
+    <string name="about_text">Ծրագիրը օգնում է հեռախոսը ավելի գաղտնի կարգավորել։ Այն աշխատում է ամբողջությամբ առանց համացանցի․ չունի ցանց մուտք գործելու թույլտվություն, գովազդ և վերլուծություն, բոլոր նշումները պահվում են միայն ձեր հեռախոսում։\n\nԱնկեղծ՝ պաշտպանության սահմանների մասին․\n• Հեռախոսը հետևումից լիովին թաքցնել հնարավոր չէ։\n• Օպերատորը տեսնում է հեռախոսի գտնվելու վայրը, քանի դեռ այն միացված է ցանցին։\n• Սովորական զանգերը և SMS-ները չեն գաղտնագրվում։\n• Նամակագրության և զանգերի համար օգտագործեք Signal կամ նմանատիպ ծրագրեր՝ ծայրից ծայր գաղտնագրմամբ։\n• Ծրագիրը ինքնուրույն ոչինչ չի փոխում հեռախոսում․ այն միայն բացում է կարգավորումների անհրաժեշտ էկրանները, իսկ անջատիչները սեղմում եք դուք։</string>
+
+    <string name="step_loc_t">Տեղորոշում</string>
+    <string name="step_loc_h">Անջատեք, երբ պետք չէ։ Տեղորոշման բաժնում ստուգեք, թե որ ծրագրերին է թույլատրված մուտքը։</string>
+    <string name="step_scan_t">Wi-Fi և Bluetooth որոնում</string>
+    <string name="step_scan_h">Տեղորոշման կարգավորումներում անջատեք Wi-Fi ցանցերի և Bluetooth սարքերի որոնումը․ դրանք որոշում են դիրքը նույնիսկ երբ Wi-Fi-ը և Bluetooth-ը անջատված են։</string>
+    <string name="step_ads_t">Գովազդային նույնացուցիչ</string>
+    <string name="step_ads_h">Բացեք «Գովազդ» բաժինը և ջնջեք գովազդային նույնացուցիչը կամ անջատեք գովազդի անհատականացումը։</string>
+    <string name="step_lockntf_t">Ծանուցումներ կողպված էկրանին</string>
+    <string name="step_lockntf_h">Ընտրեք «Չցուցադրել» կամ «Թաքցնել անձնական բովանդակությունը», որպեսզի հաղորդագրությունները չկարդացվեն կողպված հեռախոսի վրա։</string>
+    <string name="step_lock_t">Էկրանի կողպում</string>
+    <string name="step_lock_h">Սահմանեք առնվազն 6 թվանշանանոց PIN կամ գաղտնաբառ։ Մի օգտագործեք «Սահեցնել» կամ պարզ նախշ։</string>
+    <string name="step_upd_t">Ծրագրերի ավտոթարմացում</string>
+    <string name="step_upd_h">Կբացվի ծրագրերի խանութը՝ պրոֆիլ → Կարգավորումներ → Ցանցի կարգավորումներ → Ավտոթարմացում։ Թարմացումները փակում են հայտնի խոցելիությունները։</string>
+    <string name="step_unk_t">Տեղադրում անհայտ աղբյուրներից</string>
+    <string name="step_unk_h">Թույլտվությունը պետք է ունենան միայն այն ծրագրերը, որոնց ինքներդ եք վստահում։ Մնացածը անջատեք։</string>
+    <string name="step_dev_t">USB կարգաբերում և մշակողի ռեժիմ</string>
+    <string name="step_dev_h">Եթե մշակողի ռեժիմը միացված է, անջատեք «USB կարգաբերումը» և հենց ռեժիմը։</string>
+    <string name="step_bak_t">Պահուստային պատճեն</string>
+    <string name="step_bak_h">Ստուգեք՝ պատճենը միացված է արդյոք և որ հաշվին է ուղարկվում։ Պահուստային պատճենը նույնպես ձեր տվյալների պահպանման վայր է։</string>
+    <string name="step_find_t">«Գտնել սարքը»</string>
+    <string name="step_find_h">Միացրեք, որպեսզի հեռախոսը կորցնելու դեպքում հնարավոր լինի այն կողպել կամ ջնջել տվյալները։</string>
+</resources>
