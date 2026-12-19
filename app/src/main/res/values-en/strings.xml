@@ -58,6 +58,8 @@
     <string name="step_unk_h">Only apps you trust yourself should have this permission. Turn off the rest.</string>
     <string name="step_dev_t">USB debugging and developer mode</string>
     <string name="step_dev_h">If developer mode is on, turn off USB debugging and the mode itself.</string>
+    <string name="step_famlink_t">Family Link (for a child)</string>
+    <string name="step_famlink_h">Install and set up Family Link to see your child's location openly, with their knowledge.</string>
     <string name="step_bak_t">Backup</string>
     <string name="step_bak_h">Check whether backup is on and which account it goes to. A backup is also a place where your data is stored.</string>
     <string name="step_find_t">Find My Device</string>
