@@ -58,6 +58,8 @@
     <string name="step_unk_h">Разрешение должно быть только у тех программ, которым вы сами доверяете. Лишние отключите.</string>
     <string name="step_dev_t">Отладка по USB и режим разработчика</string>
     <string name="step_dev_h">Если режим разработчика включён, выключите «Отладка по USB» и сам режим.</string>
+    <string name="step_famlink_t">Family Link (для ребёнка)</string>
+    <string name="step_famlink_h">Установите и настройте Family Link, чтобы видеть место ребёнка открыто, с его ведома.</string>
     <string name="step_bak_t">Резервное копирование</string>
     <string name="step_bak_h">Проверьте, включена ли копия и в какой аккаунт она отправляется. Резервная копия — тоже место, где хранятся ваши данные.</string>
     <string name="step_find_t">«Найти устройство»</string>
