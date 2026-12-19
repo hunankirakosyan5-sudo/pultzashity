@@ -2,10 +2,10 @@
 <resources>
     <string name="app_name">Պաշտպանության վահանակ</string>
 
-    <string name="tab_home">Գլխավոր</string>
+    <string name="tab_home">Քայլեր</string>
     <string name="tab_audit">Աուդիտ</string>
     <string name="tab_helper">Օգնական</string>
-    <string name="tab_profiles">Պրոֆիլներ</string>
+    <string name="tab_profiles">Պրոֆիլ</string>
     <string name="tab_about">Մասին</string>
 
     <string name="home_title">Պաշտպանության քայլեր</string>
@@ -60,6 +60,8 @@
     <string name="step_dev_h">Եթե մշակողի ռեժիմը միացված է, անջատեք «USB կարգաբերումը» և հենց ռեժիմը։</string>
     <string name="step_famlink_t">Family Link (երեխայի համար)</string>
     <string name="step_famlink_h">Տեղադրեք և կարգավորեք Family Link-ը, որպեսզի բացահայտ, երեխայի իմացությամբ տեսնեք նրա գտնվելու վայրը։</string>
+    <string name="step_speed_t">Արագացում</string>
+    <string name="step_speed_h">Բացեք հիշողության կարգավորումները և մաքրեք ավելորդը։ Քիչ ազատ տեղը հաճախ տելֆոնի դանդաղման պատճառ է։</string>
     <string name="step_bak_t">Պահուստային պատճեն</string>
     <string name="step_bak_h">Ստուգեք՝ պատճենը միացված է արդյոք և որ հաշվին է ուղարկվում։ Պահուստային պատճենը նույնպես ձեր տվյալների պահպանման վայր է։</string>
     <string name="step_find_t">«Գտնել սարքը»</string>
