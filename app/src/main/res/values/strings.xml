@@ -2,10 +2,10 @@
 <resources>
     <string name="app_name">Пульт защиты</string>
 
-    <string name="tab_home">Главная</string>
+    <string name="tab_home">Шаги</string>
     <string name="tab_audit">Аудит</string>
     <string name="tab_helper">Помощник</string>
-    <string name="tab_profiles">Профили</string>
+    <string name="tab_profiles">Профиль</string>
     <string name="tab_about">О защите</string>
 
     <string name="home_title">Шаги защиты</string>
@@ -60,6 +60,8 @@
     <string name="step_dev_h">Если режим разработчика включён, выключите «Отладка по USB» и сам режим.</string>
     <string name="step_famlink_t">Family Link (для ребёнка)</string>
     <string name="step_famlink_h">Установите и настройте Family Link, чтобы видеть место ребёнка открыто, с его ведома.</string>
+    <string name="step_speed_t">Ускорение</string>
+    <string name="step_speed_h">Откройте память и очистите лишнее. Мало свободного места — частая причина, почему телефон тормозит.</string>
     <string name="step_bak_t">Резервное копирование</string>
     <string name="step_bak_h">Проверьте, включена ли копия и в какой аккаунт она отправляется. Резервная копия — тоже место, где хранятся ваши данные.</string>
     <string name="step_find_t">«Найти устройство»</string>
