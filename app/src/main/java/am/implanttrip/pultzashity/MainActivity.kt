@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
@@ -97,10 +95,7 @@ fun App() {
     val tabs = listOf(
         "🏠" to R.string.tab_home,
         "🔍" to R.string.tab_audit,
-        "🧭" to R.string.tab_helper,
-        "👤" to R.string.tab_profiles,
-        "🔒" to R.string.tab_vault,
-        "ℹ" to R.string.tab_about
+        "👤" to R.string.tab_profiles
     )
 
     Scaffold(
@@ -121,12 +116,9 @@ fun App() {
     ) { pad ->
         Column(Modifier.fillMaxSize().padding(pad)) {
             when (tab) {
-                0 -> HomeScreen(profile, done) { toggle(it) }
+                0 -> StepsScreen(profile, done) { toggle(it) }
                 1 -> AuditScreen()
-                2 -> HelperScreen(done) { toggle(it) }
-                3 -> ProfilesScreen(profile) { chooseProfile(it) }
-                4 -> VaultScreen()
-                else -> AboutScreen()
+                else -> ProfileScreen(profile) { chooseProfile(it) }
             }
         }
     }
@@ -163,8 +155,10 @@ fun StatusText(auto: Boolean?) {
     Text(stringResource(res), fontSize = 12.sp, color = color)
 }
 
+/** Шаги защиты: статус и кнопка открытия настроек в одном списке. */
 @Composable
-fun HomeScreen(profile: String, done: Set<String>, onToggle: (String) -> Unit) {
+fun StepsScreen(profile: String, done: Set<String>, onToggle: (String) -> Unit) {
+    val ctx = LocalContext.current
     val steps = stepsFor(profile)
     val states = rememberStates()
     val count = steps.count { (states[it.id] ?: (it.id in done)) }
@@ -188,17 +182,16 @@ fun HomeScreen(profile: String, done: Set<String>, onToggle: (String) -> Unit) {
         items(steps, key = { it.id }) { s ->
             val auto = states[s.id]
             Row(
-                Modifier.fillMaxWidth().clickable(enabled = auto == null) { onToggle(s.id) }.padding(vertical = 6.dp),
+                Modifier.fillMaxWidth().clickable { openStep(ctx, s) }.padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Checkbox(
-                    checked = auto ?: (s.id in done),
-                    onCheckedChange = if (auto == null) ({ _: Boolean -> onToggle(s.id) }) else null
-                )
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(s.title), fontWeight = FontWeight.Medium)
                     Text(stringResource(s.hint), fontSize = 13.sp)
                     StatusText(auto)
+                }
+                if (auto == null) {
+                    Checkbox(checked = s.id in done, onCheckedChange = { onToggle(s.id) })
                 }
             }
             HorizontalDivider()
@@ -300,45 +293,6 @@ fun AuditScreen() {
 }
 
 @Composable
-fun HelperScreen(done: Set<String>, onToggle: (String) -> Unit) {
-    val ctx = LocalContext.current
-    val states = rememberStates()
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Title(stringResource(R.string.helper_title))
-            Text(stringResource(R.string.helper_desc), fontSize = 13.sp)
-        }
-        items(ALL_STEPS, key = { it.id }) { s ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp)) {
-                    Text(stringResource(s.title), fontWeight = FontWeight.Bold)
-                    Text(stringResource(s.hint), fontSize = 13.sp, modifier = Modifier.padding(vertical = 4.dp))
-                    val auto = states[s.id]
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Button(onClick = { openStep(ctx, s) }) { Text(stringResource(R.string.helper_open)) }
-                        Spacer(Modifier.weight(1f))
-                        if (auto == null) {
-                            Checkbox(checked = s.id in done, onCheckedChange = { onToggle(s.id) })
-                            Text(stringResource(R.string.helper_done))
-                        }
-                    }
-                    StatusText(auto)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun ProfilesScreen(profile: String, onChoose: (String) -> Unit) {
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Title(stringResource(R.string.profiles_title))
-        ProfileCard("doctor", R.string.profile_doctor, R.string.profile_doctor_desc, profile, onChoose)
-        ProfileCard("max", R.string.profile_max, R.string.profile_max_desc, profile, onChoose)
-    }
-}
-
-@Composable
 fun ProfileCard(id: String, name: Int, desc: Int, current: String, onChoose: (String) -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
@@ -355,16 +309,9 @@ fun ProfileCard(id: String, name: Int, desc: Int, current: String, onChoose: (St
     }
 }
 
+/** Профиль, сейф и «О защите» в одном разделе — минимум вкладок. */
 @Composable
-fun AboutScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Title(stringResource(R.string.about_title))
-        Text(stringResource(R.string.about_text))
-    }
-}
-
-@Composable
-fun VaultScreen() {
+fun ProfileScreen(profile: String, onChoose: (String) -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var exists by remember { mutableStateOf(Vault.exists(ctx)) }
@@ -382,99 +329,117 @@ fun VaultScreen() {
     }
 
     val current = notes
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Title(stringResource(R.string.vault_title))
-        if (current == null) {
-            Text(stringResource(R.string.vault_desc), fontSize = 13.sp)
-            Spacer(Modifier.height(12.dp))
-            OutlinedTextField(
-                value = pass,
-                onValueChange = { pass = it; error = false },
-                label = { Text(stringResource(R.string.vault_password)) },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                modifier = Modifier.fillMaxWidth()
-            )
-            if (!exists) Text(stringResource(R.string.vault_warn), fontSize = 13.sp)
-            if (error) {
-                Text(
-                    stringResource(if (exists) R.string.vault_wrong else R.string.vault_short),
-                    color = Color(0xFFC62828)
-                )
-            }
+
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            Title(stringResource(R.string.profiles_title))
+            ProfileCard("doctor", R.string.profile_doctor, R.string.profile_doctor_desc, profile, onChoose)
             Spacer(Modifier.height(8.dp))
-            Button(
-                enabled = !busy,
-                onClick = {
-                    val p = pass.toCharArray()
-                    if (!exists && p.size < 6) {
-                        error = true
-                    } else {
-                        busy = true
-                        scope.launch {
-                            val result: List<Note>? = withContext(Dispatchers.Default) {
-                                if (exists) {
-                                    Vault.open(ctx, p)
+            ProfileCard("max", R.string.profile_max, R.string.profile_max_desc, profile, onChoose)
+            Spacer(Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(Modifier.height(16.dp))
+            Title(stringResource(R.string.vault_title))
+        }
+        if (current == null) {
+            item {
+                Text(stringResource(R.string.vault_desc), fontSize = 13.sp)
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = pass,
+                    onValueChange = { pass = it; error = false },
+                    label = { Text(stringResource(R.string.vault_password)) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (!exists) Text(stringResource(R.string.vault_warn), fontSize = 13.sp)
+                if (error) {
+                    Text(
+                        stringResource(if (exists) R.string.vault_wrong else R.string.vault_short),
+                        color = Color(0xFFC62828)
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Button(
+                    enabled = !busy,
+                    onClick = {
+                        val p = pass.toCharArray()
+                        if (!exists && p.size < 6) {
+                            error = true
+                        } else {
+                            busy = true
+                            scope.launch {
+                                val result: List<Note>? = withContext(Dispatchers.Default) {
+                                    if (exists) {
+                                        Vault.open(ctx, p)
+                                    } else {
+                                        Vault.save(ctx, p, emptyList())
+                                        emptyList<Note>()
+                                    }
+                                }
+                                busy = false
+                                if (result == null) {
+                                    error = true
                                 } else {
-                                    Vault.save(ctx, p, emptyList())
-                                    emptyList<Note>()
+                                    exists = true
+                                    notes = result
                                 }
                             }
-                            busy = false
-                            if (result == null) {
-                                error = true
-                            } else {
-                                exists = true
-                                notes = result
-                            }
                         }
                     }
-                }
-            ) { Text(stringResource(if (exists) R.string.vault_unlock else R.string.vault_create)) }
+                ) { Text(stringResource(if (exists) R.string.vault_unlock else R.string.vault_create)) }
+            }
         } else {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.vault_notes_count, current.size), Modifier.weight(1f))
-                OutlinedButton(onClick = { notes = null; pass = "" }) { Text(stringResource(R.string.vault_lock)) }
-            }
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = newTitle,
-                onValueChange = { newTitle = it },
-                label = { Text(stringResource(R.string.vault_note_title)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedTextField(
-                value = newText,
-                onValueChange = { newText = it },
-                label = { Text(stringResource(R.string.vault_note_text)) },
-                minLines = 2,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Button(
-                enabled = newTitle.isNotBlank() || newText.isNotBlank(),
-                onClick = {
-                    persist(current + Note(newTitle.trim(), newText.trim()))
-                    newTitle = ""
-                    newText = ""
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.vault_notes_count, current.size), Modifier.weight(1f))
+                    OutlinedButton(onClick = { notes = null; pass = "" }) { Text(stringResource(R.string.vault_lock)) }
                 }
-            ) { Text(stringResource(R.string.vault_add)) }
-            Spacer(Modifier.height(8.dp))
-            LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(current.size) { i ->
-                    val n = current[i]
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp)) {
-                            if (n.title.isNotEmpty()) Text(n.title, fontWeight = FontWeight.Bold)
-                            if (n.text.isNotEmpty()) Text(n.text)
-                            OutlinedButton(
-                                onClick = { persist(current.filterIndexed { j, _ -> j != i }) }
-                            ) { Text(stringResource(R.string.vault_delete)) }
-                        }
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = newTitle,
+                    onValueChange = { newTitle = it },
+                    label = { Text(stringResource(R.string.vault_note_title)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = newText,
+                    onValueChange = { newText = it },
+                    label = { Text(stringResource(R.string.vault_note_text)) },
+                    minLines = 2,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Button(
+                    enabled = newTitle.isNotBlank() || newText.isNotBlank(),
+                    onClick = {
+                        persist(current + Note(newTitle.trim(), newText.trim()))
+                        newTitle = ""
+                        newText = ""
+                    }
+                ) { Text(stringResource(R.string.vault_add)) }
+            }
+            items(current.size) { i ->
+                val n = current[i]
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp)) {
+                        if (n.title.isNotEmpty()) Text(n.title, fontWeight = FontWeight.Bold)
+                        if (n.text.isNotEmpty()) Text(n.text)
+                        OutlinedButton(
+                            onClick = { persist(current.filterIndexed { j, _ -> j != i }) }
+                        ) { Text(stringResource(R.string.vault_delete)) }
                     }
                 }
             }
+        }
+        item {
+            Spacer(Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(Modifier.height(16.dp))
+            Title(stringResource(R.string.about_title))
+            Text(stringResource(R.string.about_text), fontSize = 13.sp)
         }
     }
 }
