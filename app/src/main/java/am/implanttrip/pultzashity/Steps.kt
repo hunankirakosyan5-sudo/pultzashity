@@ -4,6 +4,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Environment
+import android.os.StatFs
 import android.provider.Settings
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -53,7 +55,9 @@ val ALL_STEPS: List<Step> = listOf(
         listOf(
             Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.apps.kids.familylink")),
             Intent(Intent.ACTION_VIEW, Uri.parse("https://families.google.com/familylink"))
-        ))
+        )),
+    Step("speed", R.string.step_speed_t, R.string.step_speed_h, true,
+        listOf(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)))
 )
 
 fun stepsFor(profile: String): List<Step> =
@@ -61,6 +65,17 @@ fun stepsFor(profile: String): List<Step> =
 
 /** Пробует открыть экраны по очереди; если ни один не открылся — общие настройки. */
 fun openStep(ctx: Context, step: Step) {
+    if (step.id == "speed") {
+        val launch = try { ctx.packageManager.getLaunchIntentForPackage("com.samsung.android.lool") } catch (e: Exception) { null }
+        if (launch != null) {
+            try {
+                ctx.startActivity(launch)
+                return
+            } catch (e: Exception) {
+                // пробуем общий вариант ниже
+            }
+        }
+    }
     for (i in step.intents) {
         try {
             ctx.startActivity(Intent(i))
@@ -110,6 +125,11 @@ fun autoState(ctx: Context, id: String): Boolean? = try {
             val a = sInt(ctx, "lock_screen_show_notifications")
             val p = sInt(ctx, "lock_screen_allow_private_notifications")
             if (a == null && p == null) null else (a == 0 || p == 0)
+        }
+        "speed" -> {
+            val stat = StatFs(Environment.getDataDirectory().path)
+            val total = stat.totalBytes
+            if (total <= 0) null else (stat.availableBytes.toDouble() / total) > 0.12
         }
         else -> null
     }
