@@ -2,10 +2,10 @@
 <resources>
     <string name="app_name">Protection Panel</string>
 
-    <string name="tab_home">Home</string>
+    <string name="tab_home">Steps</string>
     <string name="tab_audit">Audit</string>
     <string name="tab_helper">Guide</string>
-    <string name="tab_profiles">Profiles</string>
+    <string name="tab_profiles">Profile</string>
     <string name="tab_about">About</string>
 
     <string name="home_title">Protection steps</string>
@@ -60,6 +60,8 @@
     <string name="step_dev_h">If developer mode is on, turn off USB debugging and the mode itself.</string>
     <string name="step_famlink_t">Family Link (for a child)</string>
     <string name="step_famlink_h">Install and set up Family Link to see your child\'s location openly, with their knowledge.</string>
+    <string name="step_speed_t">Speed up</string>
+    <string name="step_speed_h">Open storage and clear what you don\'t need. Low free space is a common reason a phone slows down.</string>
     <string name="step_bak_t">Backup</string>
     <string name="step_bak_h">Check whether backup is on and which account it goes to. A backup is also a place where your data is stored.</string>
     <string name="step_find_t">Find My Device</string>
