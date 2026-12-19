@@ -48,6 +48,11 @@ val ALL_STEPS: List<Step> = listOf(
         listOf(
             Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
             Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)
+        )),
+    Step("famlink", R.string.step_famlink_t, R.string.step_famlink_h, false,
+        listOf(
+            Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.apps.kids.familylink")),
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://families.google.com/familylink"))
         ))
 )
 
