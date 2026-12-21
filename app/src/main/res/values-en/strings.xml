@@ -31,8 +31,8 @@
     <string name="helper_fallback">The exact screen did not open on this phone. General settings were opened — find the item manually.</string>
 
     <string name="profiles_title">Profiles</string>
-    <string name="profile_doctor">Doctor</string>
-    <string name="profile_doctor_desc">Recommended set of steps for doctors, lawyers and others who handle other people\'s data.</string>
+    <string name="profile_doctor">Minimum</string>
+    <string name="profile_doctor_desc">Basic set of the most important steps for phone privacy.</string>
     <string name="profile_max">Maximum</string>
     <string name="profile_max_desc">All steps, including extra checks.</string>
     <string name="profile_choose">Choose</string>
