@@ -31,8 +31,8 @@
     <string name="helper_fallback">Точный экран не открылся на этом телефоне. Открыты общие настройки — найдите нужный пункт вручную.</string>
 
     <string name="profiles_title">Профили</string>
-    <string name="profile_doctor">Врач</string>
-    <string name="profile_doctor_desc">Рекомендуемый набор шагов для врача, юриста и других людей, которые работают с чужими данными.</string>
+    <string name="profile_doctor">Минимум</string>
+    <string name="profile_doctor_desc">Базовый набор самых важных шагов для приватности телефона.</string>
     <string name="profile_max">Максимум</string>
     <string name="profile_max_desc">Все шаги, включая дополнительные проверки.</string>
     <string name="profile_choose">Выбрать</string>
