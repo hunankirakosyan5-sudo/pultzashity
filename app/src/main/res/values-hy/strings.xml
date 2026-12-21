@@ -31,8 +31,8 @@
     <string name="helper_fallback">Ճշգրիտ էկրանը այս հեռախոսում չբացվեց։ Բացվեցին ընդհանուր կարգավորումները․ անհրաժեշտ կետը գտեք ինքներդ։</string>
 
     <string name="profiles_title">Պրոֆիլներ</string>
-    <string name="profile_doctor">Բժիշկ</string>
-    <string name="profile_doctor_desc">Քայլերի առաջարկվող հավաքածու բժիշկների, փաստաբանների և այլ մարդկանց համար, ովքեր աշխատում են օտար տվյալների հետ։</string>
+    <string name="profile_doctor">Նվազագույն</string>
+    <string name="profile_doctor_desc">Ամենակարևոր քայլերի հիմնական հավաքածու հեռախոսի գաղտնիության համար։</string>
     <string name="profile_max">Առավելագույն</string>
     <string name="profile_max_desc">Բոլոր քայլերը՝ հավելյալ ստուգումներով։</string>
     <string name="profile_choose">Ընտրել</string>
