@@ -29,19 +29,19 @@ jobs:
         run: gradle :app:assembleRelease --no-daemon
       - name: Rename and check permissions
         run: |
-          cp app/build/outputs/apk/release/app-release.apk PultZashity-v0.6.apk
+          cp app/build/outputs/apk/release/app-release.apk PultZashity-v0.7.apk
           AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
-          $AAPT dump permissions PultZashity-v0.6.apk | tee perms.txt
+          $AAPT dump permissions PultZashity-v0.7.apk | tee perms.txt
           if grep -q "android.permission.INTERNET" perms.txt; then echo "INTERNET found!"; exit 1; fi
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          $APKSIGNER verify --print-certs PultZashity-v0.6.apk
+          $APKSIGNER verify --print-certs PultZashity-v0.7.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: PultZashity-v0.6
-          path: PultZashity-v0.6.apk
+          name: PultZashity-v0.7
+          path: PultZashity-v0.7.apk
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v0.6 --yes --cleanup-tag || true
-          gh release create v0.6 PultZashity-v0.6.apk --title "Pult Zashity v0.6" --notes "Android 10+. Install from file."
+          gh release delete v0.7 --yes --cleanup-tag || true
+          gh release create v0.7 PultZashity-v0.7.apk --title "Pult Zashity v0.7" --notes "Android 10+. Install from file."
