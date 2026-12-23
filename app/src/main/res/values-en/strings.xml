@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Protection Panel</string>
+    <string name="app_name">HuKi Protection Panel</string>
 
     <string name="tab_home">Steps</string>
     <string name="tab_audit">Audit</string>
